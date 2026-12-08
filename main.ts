@@ -4,7 +4,7 @@ import { join } from "node:path";
 const ENTRY = `Build {{APP}} in {{STACK:TS strict}}. Non-negotiables: no any/as/@ts-ignore/non-null !; validate every boundary (zod), return Result<T,E>, never throw across layers; pure core, effects only at edges; no TODO/stubs.
 Order: 1) spec + acceptance tests 2) types/schemas 3) implementation 4) unit+edge tests (empty/null/overflow/timeout/race) 5) gates: tsc --noEmit, lint, tests, build—all green or not shipped.
 Fix root causes, never silence errors; stuck twice → shrink scope, don't hack. Verify: rerun gates, re-read full diff (leaks, dead code, unhandled rejects), run app end-to-end once.
-Report proof: pasted gate outputs (0 errors), test count, files changed, residual risks. Params: {{MODE:feature|fix|refactor}} {{TESTS:vitest}} {{DB:none|sqlite|pg}} Please be careful and thorough throughout.`;
+Report proof: pasted gate outputs (0 errors), test count, files changed, residual risks. Params: {{MODE:feature|fix|refactor}} {{TESTS:vitest}} {{DB:none|sqlite|pg}}`;
 
 function validate(text: string): string[] {
   const e: string[] = [];
